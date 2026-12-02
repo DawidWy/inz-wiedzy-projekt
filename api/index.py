@@ -63,6 +63,7 @@ def infer(values):
 
 
 app = Flask(__name__)
+app.json.sort_keys = False  # zachowaj kolejność wejść: Tcpu, Lcpu, Tobu
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 
 

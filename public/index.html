@@ -130,7 +130,7 @@ const PRESETS = [
   { name: "Gra w upale", v: { Tcpu: 85, Lcpu: 80, Tobu: 58 } },
 ];
 const NS = "http://www.w3.org/2000/svg";
-let model, state = {}, sweepVar = "Tcpu", timer, reqId = 0;
+let model, state = {}, sweepVar = "Tcpu", timer;
 
 const $ = (id) => document.getElementById(id);
 const el = (tag, attrs = {}, parent) => {
@@ -264,19 +264,44 @@ function spin() {
 }
 
 // --- wnioskowanie ---
+// Zapytanie wysyłamy dopiero po chwili bez zmian (nie przy każdym znaku),
+// pomijamy powtórki tego samego stanu i anulujemy nieaktualne zapytania.
+// Wynik i wykres przebiegu pobierane są niezależnie, więc wolniejszy wykres
+// nie blokuje wyświetlenia wyniku.
+const DEBOUNCE_MS = 250;
+const pending = { infer: null, sweep: null };
+const lastKey = { infer: null, sweep: null };
+
 function update() {
   clearTimeout(timer);
-  timer = setTimeout(run, 60);
+  timer = setTimeout(run, DEBOUNCE_MS);
 }
-async function run() {
-  const id = ++reqId;
+function run() {
   const q = new URLSearchParams(state).toString();
-  const [inf, sw] = await Promise.all([
-    fetch(`/api/infer?${q}`).then((r) => r.json()),
-    fetch(`/api/sweep?var=${sweepVar}&${q}`).then((r) => r.json()),
-  ]);
-  if (id !== reqId) return;
+  request("infer", `/api/infer?${q}`, renderInfer);
+  request("sweep", `/api/sweep?var=${sweepVar}&${q}`, renderSweep);
+}
+async function request(kind, url, render) {
+  if (lastKey[kind] === url) return;
+  lastKey[kind] = url;
+  pending[kind]?.abort();
+  const ctrl = new AbortController();
+  pending[kind] = ctrl;
+  try {
+    const r = await fetch(url, { signal: ctrl.signal });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    const data = await r.json();
+    if (pending[kind] === ctrl) render(data);
+  } catch (e) {
+    if (e.name === "AbortError") return;
+    console.error(kind, e);
+    if (lastKey[kind] === url) lastKey[kind] = null; // pozwól ponowić
+  } finally {
+    if (pending[kind] === ctrl) pending[kind] = null;
+  }
+}
 
+function renderInfer(inf) {
   for (const k of ["PWMgpu", "PWMobu"]) {
     const v = inf.outputs[k];
     $(`v-${k}`).innerHTML = `${v.toFixed(1)}<small>%</small>`;
@@ -286,7 +311,6 @@ async function run() {
   $("warn").style.display = inf.fired.length ? "none" : "block";
   for (const n in inf.membership) updateMF(n, inf.membership[n]);
   renderRules(inf.fired);
-  renderSweep(sw);
 }
 
 function renderRules(fired) {
