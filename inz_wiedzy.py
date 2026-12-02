@@ -93,78 +93,78 @@ def makerule(target, outputs):
 rules = []
 
 # ============================================================
-# PWMgpu - chłodzenie karty graficznej
+# PWMcpu - chłodzenie karty graficznej
 # Dominująca zależność: Tcpu; Lcpu i Tobu jako korekta.
 # ============================================================
 
 # --- Tcpu = bardzo_chlodny: zero / small ---
 rules += [
-    makerule("PWMgpu", ("bardzo_chlodny", "niskie",        "bardzo_chlodny", "zero")),
-    makerule("PWMgpu", ("bardzo_chlodny", "niskie",        "chlodny",        "small")),
-    makerule("PWMgpu", ("bardzo_chlodny", "niskie",        "cieply",         "small")),
-    makerule("PWMgpu", ("bardzo_chlodny", "niskie",        "bardzo_cieply",  "small")),
-    makerule("PWMgpu", ("bardzo_chlodny", "srednie",       "cieply",         "small")),
-    makerule("PWMgpu", ("bardzo_chlodny", "wysokie",       "bardzo_cieply",  "small")),
+    makerule("PWMcpu", ("bardzo_chlodny", "niskie",        "bardzo_chlodny", "zero")),
+    makerule("PWMcpu", ("bardzo_chlodny", "niskie",        "chlodny",        "small")),
+    makerule("PWMcpu", ("bardzo_chlodny", "niskie",        "cieply",         "small")),
+    makerule("PWMcpu", ("bardzo_chlodny", "niskie",        "bardzo_cieply",  "small")),
+    makerule("PWMcpu", ("bardzo_chlodny", "srednie",       "cieply",         "small")),
+    makerule("PWMcpu", ("bardzo_chlodny", "wysokie",       "bardzo_cieply",  "small")),
 ]
 
 # --- Tcpu = chlodny: small / medium ---
 rules += [
-    makerule("PWMgpu", ("chlodny", "niskie",        "bardzo_chlodny", "small")),
-    makerule("PWMgpu", ("chlodny", "niskie",        "chlodny",        "small")),
-    makerule("PWMgpu", ("chlodny", "niskie",        "cieply",         "small")),
-    makerule("PWMgpu", ("chlodny", "srednie",       "chlodny",        "medium")),
-    makerule("PWMgpu", ("chlodny", "srednie",       "cieply",         "medium")),
-    makerule("PWMgpu", ("chlodny", "wysokie",       "bardzo_cieply",  "medium")),
+    makerule("PWMcpu", ("chlodny", "niskie",        "bardzo_chlodny", "small")),
+    makerule("PWMcpu", ("chlodny", "niskie",        "chlodny",        "small")),
+    makerule("PWMcpu", ("chlodny", "niskie",        "cieply",         "small")),
+    makerule("PWMcpu", ("chlodny", "srednie",       "chlodny",        "medium")),
+    makerule("PWMcpu", ("chlodny", "srednie",       "cieply",         "medium")),
+    makerule("PWMcpu", ("chlodny", "wysokie",       "bardzo_cieply",  "medium")),
 ]
 
 # --- Tcpu = cieply: medium / high ---
 rules += [
-    makerule("PWMgpu", ("cieply", "bardzo_niskie", "bardzo_chlodny", "small")),
-    makerule("PWMgpu", ("cieply", "niskie",        "chlodny",        "medium")),
-    makerule("PWMgpu", ("cieply", "niskie",        "cieply",         "medium")),
-    makerule("PWMgpu", ("cieply", "srednie",       "chlodny",        "medium")),
-    makerule("PWMgpu", ("cieply", "srednie",       "cieply",         "medium")),
-    makerule("PWMgpu", ("cieply", "wysokie",       "cieply",         "high")),
-    makerule("PWMgpu", ("cieply", "bardzo_wysokie", "bardzo_cieply", "high")),
+    makerule("PWMcpu", ("cieply", "bardzo_niskie", "bardzo_chlodny", "small")),
+    makerule("PWMcpu", ("cieply", "niskie",        "chlodny",        "medium")),
+    makerule("PWMcpu", ("cieply", "niskie",        "cieply",         "medium")),
+    makerule("PWMcpu", ("cieply", "srednie",       "chlodny",        "medium")),
+    makerule("PWMcpu", ("cieply", "srednie",       "cieply",         "medium")),
+    makerule("PWMcpu", ("cieply", "wysokie",       "cieply",         "high")),
+    makerule("PWMcpu", ("cieply", "bardzo_wysokie", "bardzo_cieply", "high")),
 ]
 
 # --- Tcpu = bardzo_cieply: high / max ---
 rules += [
-    makerule("PWMgpu", ("bardzo_cieply", "bardzo_niskie", "bardzo_chlodny", "medium")),
-    makerule("PWMgpu", ("bardzo_cieply", "niskie",        "chlodny",        "high")),
-    makerule("PWMgpu", ("bardzo_cieply", "niskie",        "cieply",         "high")),
-    makerule("PWMgpu", ("bardzo_cieply", "srednie",       "chlodny",        "high")),
-    makerule("PWMgpu", ("bardzo_cieply", "srednie",       "cieply",         "high")),
-    makerule("PWMgpu", ("bardzo_cieply", "wysokie",       "cieply",         "max")),
-    makerule("PWMgpu", ("bardzo_cieply", "bardzo_wysokie", "bardzo_cieply", "max")),
+    makerule("PWMcpu", ("bardzo_cieply", "bardzo_niskie", "bardzo_chlodny", "medium")),
+    makerule("PWMcpu", ("bardzo_cieply", "niskie",        "chlodny",        "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "niskie",        "cieply",         "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "srednie",       "chlodny",        "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "srednie",       "cieply",         "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "wysokie",       "cieply",         "max")),
+    makerule("PWMcpu", ("bardzo_cieply", "bardzo_wysokie", "bardzo_cieply", "max")),
 ]
 
 # --- Zasady dla skrajnych przypadków ---
 extra_gpu_rules = [
     # Tcpu = bardzo_cieply, Tobu = bardzo_cieply:
-    makerule("PWMgpu", ("bardzo_cieply", "bardzo_niskie",  "bardzo_cieply", "medium")),
-    makerule("PWMgpu", ("bardzo_cieply", "niskie",         "bardzo_cieply", "high")),
-    makerule("PWMgpu", ("bardzo_cieply", "srednie",        "bardzo_cieply", "high")),
-    makerule("PWMgpu", ("bardzo_cieply", "wysokie",        "bardzo_cieply", "max")),
-    makerule("PWMgpu", ("bardzo_cieply", "bardzo_wysokie", "bardzo_cieply", "max")),
+    makerule("PWMcpu", ("bardzo_cieply", "bardzo_niskie",  "bardzo_cieply", "medium")),
+    makerule("PWMcpu", ("bardzo_cieply", "niskie",         "bardzo_cieply", "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "srednie",        "bardzo_cieply", "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "wysokie",        "bardzo_cieply", "max")),
+    makerule("PWMcpu", ("bardzo_cieply", "bardzo_wysokie", "bardzo_cieply", "max")),
 
     # Tcpu = bardzo_cieply, Tobu = cieply – uzupełnienie niskich Lcpu
-    makerule("PWMgpu", ("bardzo_cieply", "bardzo_niskie", "cieply", "medium")),
+    makerule("PWMcpu", ("bardzo_cieply", "bardzo_niskie", "cieply", "medium")),
 
     # Tcpu = bardzo_cieply, Tobu = chlodny – uzupełnienie wysokich Lcpu
-    makerule("PWMgpu", ("bardzo_cieply", "wysokie",        "chlodny", "max")),
-    makerule("PWMgpu", ("bardzo_cieply", "bardzo_wysokie", "chlodny", "max")),
+    makerule("PWMcpu", ("bardzo_cieply", "wysokie",        "chlodny", "max")),
+    makerule("PWMcpu", ("bardzo_cieply", "bardzo_wysokie", "chlodny", "max")),
 
     # Tcpu = bardzo_cieply, Tobu = bardzo_chlodny – uzupełnienie
-    makerule("PWMgpu", ("bardzo_cieply", "niskie",         "bardzo_chlodny", "high")),
-    makerule("PWMgpu", ("bardzo_cieply", "srednie",        "bardzo_chlodny", "high")),
-    makerule("PWMgpu", ("bardzo_cieply", "wysokie",        "bardzo_chlodny", "high")),
-    makerule("PWMgpu", ("bardzo_cieply", "bardzo_wysokie", "bardzo_chlodny", "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "niskie",         "bardzo_chlodny", "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "srednie",        "bardzo_chlodny", "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "wysokie",        "bardzo_chlodny", "high")),
+    makerule("PWMcpu", ("bardzo_cieply", "bardzo_wysokie", "bardzo_chlodny", "high")),
 
-    makerule("PWMgpu", ("cieply", "bardzo_niskie", "bardzo_cieply", "medium")),
-    makerule("PWMgpu", ("cieply", "niskie",        "bardzo_cieply", "medium")),
-    makerule("PWMgpu", ("cieply", "srednie",       "bardzo_cieply", "high")),
-    makerule("PWMgpu", ("cieply", "wysokie",       "bardzo_cieply", "max")),
+    makerule("PWMcpu", ("cieply", "bardzo_niskie", "bardzo_cieply", "medium")),
+    makerule("PWMcpu", ("cieply", "niskie",        "bardzo_cieply", "medium")),
+    makerule("PWMcpu", ("cieply", "srednie",       "bardzo_cieply", "high")),
+    makerule("PWMcpu", ("cieply", "wysokie",       "bardzo_cieply", "max")),
 
     makerule("PWMobu", ("bardzo_cieply", "bardzo_niskie", "bardzo_cieply", "medium")),
 ]
@@ -219,12 +219,12 @@ rules += [
 ]
 # Podstawowe
 rules += [
-    # PWMgpu
-    "IF (Tcpu IS bardzo_chlodny) THEN (PWMgpu IS zero)",
-    "IF (Tcpu IS chlodny)        THEN (PWMgpu IS small)",
-    "IF (Tcpu IS cieply)         THEN (PWMgpu IS medium)",
-    "IF (Tcpu IS bardzo_cieply)  THEN (PWMgpu IS high)",
-    "IF (Tcpu IS bardzo_cieply) OR (Lcpu IS bardzo_wysokie) THEN (PWMgpu IS max)",
+    # PWMcpu
+    "IF (Tcpu IS bardzo_chlodny) THEN (PWMcpu IS zero)",
+    "IF (Tcpu IS chlodny)        THEN (PWMcpu IS small)",
+    "IF (Tcpu IS cieply)         THEN (PWMcpu IS medium)",
+    "IF (Tcpu IS bardzo_cieply)  THEN (PWMcpu IS high)",
+    "IF (Tcpu IS bardzo_cieply) OR (Lcpu IS bardzo_wysokie) THEN (PWMcpu IS max)",
 
     # PWMobu
     "IF (Tobu IS bardzo_chlodny) THEN (PWMobu IS zero)",
@@ -248,13 +248,13 @@ FS.add_rules(rules)
 FS.set_variable("Tcpu", 95)
 FS.set_variable("Lcpu", 100)
 FS.set_variable("Tobu", 40)
-test1 = FS.Sugeno_inference(["PWMgpu", "PWMobu"])
+test1 = FS.Sugeno_inference(["PWMcpu", "PWMobu"])
 
 # Umiarkowane obciążenie
 FS.set_variable("Tcpu", 40)
 FS.set_variable("Lcpu", 50)
 FS.set_variable("Tobu", 40)
-test2 = FS.Sugeno_inference(["PWMgpu", "PWMobu"])
+test2 = FS.Sugeno_inference(["PWMcpu", "PWMobu"])
 
 
 print(f"Test 1: {test1}")
