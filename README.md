@@ -1,7 +1,6 @@
 # Rozmyty sterownik wentylatorów: demo
 
 Interaktywne demo sterownika Sugeno
-
 ## Struktura
 - `inz_wiedzy.py`: logika sterownika
 - `api/fuzzy_loader.py`: ładuje notebook
