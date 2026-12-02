@@ -1,0 +1,7 @@
+flask>=3.0
+simpful==2.12.0
+numpy
+scipy
+matplotlib
+# simpful importuje pkg_resources (usunięte w setuptools 81+)
+setuptools<81
