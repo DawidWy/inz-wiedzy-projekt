@@ -141,10 +141,32 @@ rules += [
 
 # --- Zasady dla skrajnych przypadków ---
 extra_gpu_rules = [
-    makerule("PWMgpu", ("cieply",        "bardzo_wysokie", "chlodny", "high")),
-    makerule("PWMgpu", ("cieply",        "bardzo_wysokie", "cieply",  "high")),
+    # Tcpu = bardzo_cieply, Tobu = bardzo_cieply:
+    makerule("PWMgpu", ("bardzo_cieply", "bardzo_niskie",  "bardzo_cieply", "medium")),
+    makerule("PWMgpu", ("bardzo_cieply", "niskie",         "bardzo_cieply", "high")),
+    makerule("PWMgpu", ("bardzo_cieply", "srednie",        "bardzo_cieply", "high")),
+    makerule("PWMgpu", ("bardzo_cieply", "wysokie",        "bardzo_cieply", "max")),
+    makerule("PWMgpu", ("bardzo_cieply", "bardzo_wysokie", "bardzo_cieply", "max")),
+
+    # Tcpu = bardzo_cieply, Tobu = cieply – uzupełnienie niskich Lcpu
+    makerule("PWMgpu", ("bardzo_cieply", "bardzo_niskie", "cieply", "medium")),
+
+    # Tcpu = bardzo_cieply, Tobu = chlodny – uzupełnienie wysokich Lcpu
+    makerule("PWMgpu", ("bardzo_cieply", "wysokie",        "chlodny", "max")),
     makerule("PWMgpu", ("bardzo_cieply", "bardzo_wysokie", "chlodny", "max")),
-    makerule("PWMgpu", ("bardzo_cieply", "bardzo_wysokie", "cieply",  "max")),
+
+    # Tcpu = bardzo_cieply, Tobu = bardzo_chlodny – uzupełnienie
+    makerule("PWMgpu", ("bardzo_cieply", "niskie",         "bardzo_chlodny", "high")),
+    makerule("PWMgpu", ("bardzo_cieply", "srednie",        "bardzo_chlodny", "high")),
+    makerule("PWMgpu", ("bardzo_cieply", "wysokie",        "bardzo_chlodny", "high")),
+    makerule("PWMgpu", ("bardzo_cieply", "bardzo_wysokie", "bardzo_chlodny", "high")),
+
+    makerule("PWMgpu", ("cieply", "bardzo_niskie", "bardzo_cieply", "medium")),
+    makerule("PWMgpu", ("cieply", "niskie",        "bardzo_cieply", "medium")),
+    makerule("PWMgpu", ("cieply", "srednie",       "bardzo_cieply", "high")),
+    makerule("PWMgpu", ("cieply", "wysokie",       "bardzo_cieply", "max")),
+
+    makerule("PWMobu", ("bardzo_cieply", "bardzo_niskie", "bardzo_cieply", "medium")),
 ]
 
 rules += extra_gpu_rules
@@ -194,6 +216,23 @@ rules += [
     makerule("PWMobu", ("bardzo_cieply",  "srednie", "bardzo_cieply", "max")),
     makerule("PWMobu", ("bardzo_cieply",  "wysokie", "bardzo_cieply", "max")),
     makerule("PWMobu", ("bardzo_cieply",  "bardzo_wysokie", "bardzo_cieply", "max")),
+]
+# Podstawowe
+rules += [
+    # PWMgpu
+    "IF (Tcpu IS bardzo_chlodny) THEN (PWMgpu IS zero)",
+    "IF (Tcpu IS chlodny)        THEN (PWMgpu IS small)",
+    "IF (Tcpu IS cieply)         THEN (PWMgpu IS medium)",
+    "IF (Tcpu IS bardzo_cieply)  THEN (PWMgpu IS high)",
+    "IF (Tcpu IS bardzo_cieply) OR (Lcpu IS bardzo_wysokie) THEN (PWMgpu IS max)",
+
+    # PWMobu
+    "IF (Tobu IS bardzo_chlodny) THEN (PWMobu IS zero)",
+    "IF (Tobu IS chlodny)        THEN (PWMobu IS small)",
+    "IF (Tobu IS cieply)         THEN (PWMobu IS medium)",
+    "IF (Tobu IS bardzo_cieply)  THEN (PWMobu IS high)",
+    "IF (Tobu IS bardzo_cieply) OR (Tcpu IS bardzo_cieply) OR (Lcpu IS bardzo_wysokie) THEN (PWMobu IS max)",
+
 ]
 
 FS.add_rules(rules)
