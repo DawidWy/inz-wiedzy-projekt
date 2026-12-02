@@ -13,7 +13,7 @@ from fuzzy_loader import load_module  # noqa: E402
 M = load_module()
 FS = M.FS
 LOCK = threading.Lock()
-OUTPUTS = ["PWMgpu", "PWMobu"]
+OUTPUTS = ["PWMcpu", "PWMobu"]
 
 INPUTS = {
     "Tcpu": {"label": "Temperatura CPU", "unit": "°C", "terms": M.TcpuTerms, "tris": M.TcpuTris, "range": [25, 100]},

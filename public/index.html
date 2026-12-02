@@ -78,10 +78,10 @@
     <section class="card">
       <div class="outputs">
         <div class="out">
-          <svg class="fan" id="fan-PWMgpu" viewBox="-12 -12 24 24"></svg>
+          <svg class="fan" id="fan-PWMcpu" viewBox="-12 -12 24 24"></svg>
           <div class="lbl">PWM wentylatora CPU</div>
-          <div class="num" id="v-PWMgpu">–<small>%</small></div>
-          <div class="bar"><div id="b-PWMgpu" style="background:var(--gpu);width:0"></div></div>
+          <div class="num" id="v-PWMcpu">–<small>%</small></div>
+          <div class="bar"><div id="b-PWMcpu" style="background:var(--gpu);width:0"></div></div>
         </div>
         <div class="out">
           <svg class="fan" id="fan-PWMobu" viewBox="-12 -12 24 24"></svg>
@@ -105,7 +105,7 @@
       </div>
       <svg id="sweep" viewBox="0 0 640 220" width="100%"></svg>
       <div class="legend">
-        <span style="--c:var(--gpu)">PWMgpu</span>
+        <span style="--c:var(--gpu)">PWMcpu</span>
         <span style="--c:var(--obu)">PWMobu</span>
         <span style="--c:var(--muted)">pozostałe wejścia jak na suwakach</span>
       </div>
@@ -191,7 +191,7 @@ async function init() {
     b.onclick = () => { Object.assign(state, p.v); syncSliders(); markPreset(); update(); };
     $("presets").appendChild(b);
   });
-  ["PWMgpu", "PWMobu"].forEach(drawFan);
+  ["PWMcpu", "PWMobu"].forEach(drawFan);
   Object.assign(state, PRESETS[1].v);
   syncSliders(); markPreset(); renderTabs(); update();
   requestAnimationFrame(spin);
@@ -244,12 +244,12 @@ function updateMF(name, mem) {
 }
 
 // --- wentylatory ---
-const fanAngle = { PWMgpu: 0, PWMobu: 0 }, fanSpeed = { PWMgpu: 0, PWMobu: 0 };
+const fanAngle = { PWMcpu: 0, PWMobu: 0 }, fanSpeed = { PWMcpu: 0, PWMobu: 0 };
 function drawFan(id) {
   const svg = $(`fan-${id}`);
   el("circle", { r: 11.5, fill: "none", stroke: "var(--line)", "stroke-width": 1 }, svg);
   const g = el("g", { id: `fg-${id}` }, svg);
-  const color = id === "PWMgpu" ? "var(--gpu)" : "var(--obu)";
+  const color = id === "PWMcpu" ? "var(--gpu)" : "var(--obu)";
   for (let i = 0; i < 4; i++) {
     el("path", { d: "M0,0 C3,-3 8,-6 9,-2 C9,0 4,0 0,0Z", fill: color, opacity: 0.85, transform: `rotate(${i * 90})` }, g);
   }
@@ -302,7 +302,7 @@ async function request(kind, url, render) {
 }
 
 function renderInfer(inf) {
-  for (const k of ["PWMgpu", "PWMobu"]) {
+  for (const k of ["PWMcpu", "PWMobu"]) {
     const v = inf.outputs[k];
     $(`v-${k}`).innerHTML = `${v.toFixed(1)}<small>%</small>`;
     $(`b-${k}`).style.width = `${v}%`;
@@ -319,7 +319,7 @@ function renderRules(fired) {
     ? fired.map((r) => `<tr>
         <td class="s"><span class="sbar" style="width:${Math.max(2, r.strength * 60)}px"></span>${r.strength.toFixed(2)}</td>
         <td>${pretty(r.if.Tcpu)}</td><td>${pretty(r.if.Lcpu)}</td><td>${pretty(r.if.Tobu)}</td>
-        <td><span class="tag" style="color:${r.then.var === "PWMgpu" ? "var(--gpu)" : "var(--obu)"}">${r.then.var}</span> = ${r.then.term} (${model.crisp[r.then.term]})</td>
+        <td><span class="tag" style="color:${r.then.var === "PWMcpu" ? "var(--gpu)" : "var(--obu)"}">${r.then.var}</span> = ${r.then.term} (${model.crisp[r.then.term]})</td>
       </tr>`).join("")
     : `<tr><td colspan="5" style="color:var(--muted)">Brak aktywnych reguł.</td></tr>`;
 }
@@ -341,7 +341,7 @@ function renderSweep(sw) {
     el("text", { x: x(v), y: P.b + 16, "text-anchor": "middle" }, svg).textContent = Math.round(v);
   }
   el("text", { x: P.r, y: P.b + 28, "text-anchor": "end" }, svg).textContent = `${model.inputs[sw.var].label} (${model.inputs[sw.var].unit})`;
-  for (const [k, c] of [["PWMgpu", "var(--gpu)"], ["PWMobu", "var(--obu)"]]) {
+  for (const [k, c] of [["PWMcpu", "var(--gpu)"], ["PWMobu", "var(--obu)"]]) {
     el("polyline", {
       points: sw.x.map((v, i) => `${x(v)},${y(sw.series[k][i])}`).join(" "),
       fill: "none", stroke: c, "stroke-width": 2, "stroke-linejoin": "round",
